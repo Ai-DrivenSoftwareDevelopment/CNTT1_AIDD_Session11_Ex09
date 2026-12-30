@@ -1,0 +1,95 @@
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (530.6175ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (5.6077ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (19.0192ms)
+✔ hai lịch liền kề đều được nhận (24.2677ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (23.7162ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (12.3901ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (25.2926ms)
+✔ hủy lịch không tồn tại trả 404 (3.7888ms)
+✔ hủy lịch đã qua bị từ chối, lịch vẫn "Đã đặt" (21.4948ms)
+✖ GET /api/bookings trả đủ 10 trường, lọc đúng owner và sắp theo ngày, giờ, ID (632.489ms)
+✔ GET /api/rooms chỉ gắn bookedSlots khi lọc ngày, bỏ giờ đã hủy và cho đặt lại (452.2203ms)
+✔ trùng một phần với roomId dạng chuỗi, chỉ lưu các tuần trống sau khi xác nhận skipConflicts (547.8511ms)
+✔ trùng toàn bộ trả 409, không có partialConflict và không ghi thêm kể cả khi bỏ qua tuần trùng (318.307ms)
+✔ lặp 1 tuần ngoài khoảng 2–12 trả 400 và không tạo lịch (233.3294ms)
+✔ lặp 13 tuần ngoài khoảng 2–12 trả 400 và không tạo lịch (367.4806ms)
+✔ PATCH following từ giữa chuỗi giữ nguyên buổi trước và chuỗi khác (310.0601ms)
+✔ PATCH following từ buổi đã qua chỉ hủy các buổi chưa bắt đầu (604.7568ms)
+✔ POST following từ giữa chuỗi giữ nguyên buổi trước và chuỗi khác (947.9939ms)
+✔ POST following từ buổi đã qua chỉ hủy các buổi chưa bắt đầu (396.4036ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 18
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5090.823
+
+✖ failing tests:
+
+test at tests\booking-characterization.test.js:23:1
+✖ GET /api/bookings trả đủ 10 trường, lọc đúng owner và sắp theo ngày, giờ, ID (632.489ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      {
+        date: '2026-12-14',
+        endTime: '10:00',
+        id: 1,
+  ...
+      {
+  +     date: '2026-12-14',
+  +     endTime: '14:30',
+  +     id: 3,
+  +     owner: 'Hà',
+  +     roomId: 2,
+  +     roomName: 'Phòng Trúc',
+  +     seriesId: null,
+  +     startTime: '13:30',
+  +     status: 'booked',
+  +     title: 'Phỏng vấn'
+  +   },
+  +   {
+        date: '2026-12-15',
+        endTime: '15:30',
+        id: 2,
+        owner: 'Nam',
+        roomId: 3,
+  ...
+        endTime: '10:00',
+  +     id: 6,
+  +     owner: 'Hà',
+  +     roomId: 3,
+  +     roomName: 'Phòng Mai',
+  +     seriesId: null,
+  +     startTime: '09:00',
+  +     status: 'booked',
+  +     title: 'Lịch của Hà'
+  +   },
+  +   {
+  +     date: '2099-01-01',
+  +     endTime: '10:00',
+        id: 7,
+        owner: 'Nam',
+        roomId: 2,
+        roomName: 'Phòng Trúc',
+        seriesId: null,
+  
+      at TestContext.<anonymous> (file:///D:/AI%20Driven%20Software%20Development/S11/ex09/app/tests/booking-characterization.test.js:45:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { id: 1, roomId: 1, roomName: 'Phòng Sen', owner: 'Nam', title: 'Họp nhóm tuần', date: '2026-12-14', startTime: '09:00', endTime: '10:00', status: 'booked', seriesId: null }, { id: 3, roomId: 2, roomName: 'Phòng Trúc', owner: 'Hà', title: 'Phỏng vấn', date: '2026-12-14', startTime: '13:30', endTime: '14:30', status: 'booked', seriesId: null }, { id: 2, roomId: 3, roomName: 'Phòng Mai', owner: 'Nam', title: 'Demo cho khách', date: '2026-12-15', startTime: '14:00', endTime: '15:30', status: 'booked', seriesId: null }, { id: 6, roomId: 3, roomName: 'Phòng Mai', owner: 'Hà', title: 'Lịch của Hà', date: '2099-01-01', startTime: '09:00', endTime: '10:00', status: 'booked', seriesId: null }, { id: 7, roomId: 2, roomName: 'Phòng Trúc', owner: 'Nam', title: 'Nhóm B', date: '2099-01-01', startTime: '09:00', endTime: '10:00', status: 'booked', seriesId: null }, { id: 8, roomId: 1, roomName: 'Phòng Sen', owner: 'Nam', title: 'Nhóm A', date: '2099-01-01', startTime: '09:00', endTime: '10:00', status: 'booked', seriesId: null }, { id: 5, roomId: 1, roomName: 'Phòng Sen', owner: 'Nam', title: 'Buổi chiều', date: '2099-01-01', startTime: '14:00', endTime: '15:00', status: 'booked', seriesId: null }, { id: 4, roomId: 1, roomName: 'Phòng Sen', owner: 'Nam', title: 'Ngày sau', date: '2099-01-02', startTime: '09:00', endTime: '10:00', status: 'booked', seriesId: null } ],
+    expected: [ { id: 1, roomId: 1, roomName: 'Phòng Sen', owner: 'Nam', title: 'Họp nhóm tuần', date: '2026-12-14', startTime: '09:00', endTime: '10:00', status: 'booked', seriesId: null }, { id: 2, roomId: 3, roomName: 'Phòng Mai', owner: 'Nam', title: 'Demo cho khách', date: '2026-12-15', startTime: '14:00', endTime: '15:30', status: 'booked', seriesId: null }, { id: 7, roomId: 2, roomName: 'Phòng Trúc', owner: 'Nam', title: 'Nhóm B', date: '2099-01-01', startTime: '09:00', endTime: '10:00', status: 'booked', seriesId: null }, { id: 8, roomId: 1, roomName: 'Phòng Sen', owner: 'Nam', title: 'Nhóm A', date: '2099-01-01', startTime: '09:00', endTime: '10:00', status: 'booked', seriesId: null }, { id: 5, roomId: 1, roomName: 'Phòng Sen', owner: 'Nam', title: 'Buổi chiều', date: '2099-01-01', startTime: '14:00', endTime: '15:00', status: 'booked', seriesId: null }, { id: 4, roomId: 1, roomName: 'Phòng Sen', owner: 'Nam', title: 'Ngày sau', date: '2099-01-02', startTime: '09:00', endTime: '10:00', status: 'booked', seriesId: null } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

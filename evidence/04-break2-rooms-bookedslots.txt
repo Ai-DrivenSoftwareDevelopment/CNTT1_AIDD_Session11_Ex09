@@ -1,0 +1,68 @@
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (445.3486ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (6.7427ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (17.9833ms)
+✔ hai lịch liền kề đều được nhận (22.77ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (24.8068ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (12.2001ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (20.7856ms)
+✔ hủy lịch không tồn tại trả 404 (2.206ms)
+✔ hủy lịch đã qua bị từ chối, lịch vẫn "Đã đặt" (14.2708ms)
+✔ GET /api/bookings trả đủ 10 trường, lọc đúng owner và sắp theo ngày, giờ, ID (581.6194ms)
+✖ GET /api/rooms chỉ gắn bookedSlots khi lọc ngày, bỏ giờ đã hủy và cho đặt lại (348.0922ms)
+✔ trùng một phần với roomId dạng chuỗi, chỉ lưu các tuần trống sau khi xác nhận skipConflicts (332.2843ms)
+✔ trùng toàn bộ trả 409, không có partialConflict và không ghi thêm kể cả khi bỏ qua tuần trùng (308.2477ms)
+✔ lặp 1 tuần ngoài khoảng 2–12 trả 400 và không tạo lịch (306.2012ms)
+✔ lặp 13 tuần ngoài khoảng 2–12 trả 400 và không tạo lịch (249.8965ms)
+✔ PATCH following từ giữa chuỗi giữ nguyên buổi trước và chuỗi khác (260.1928ms)
+✔ PATCH following từ buổi đã qua chỉ hủy các buổi chưa bắt đầu (258.021ms)
+✔ POST following từ giữa chuỗi giữ nguyên buổi trước và chuỗi khác (334.5976ms)
+✔ POST following từ buổi đã qua chỉ hủy các buổi chưa bắt đầu (338.6263ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 18
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3589.6973
+
+✖ failing tests:
+
+test at tests\booking-characterization.test.js:50:1
+✖ GET /api/rooms chỉ gắn bookedSlots khi lọc ngày, bỏ giờ đã hủy và cho đặt lại (348.0922ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      {
+        bookedSlots: [
+          {
+            endTime: '09:00',
+            startTime: '08:00'
+          },
+  +       {
+  +         endTime: '15:30',
+  +         startTime: '14:00'
+  +       }
+        ],
+        capacity: 6,
+        id: 1,
+        name: 'Phòng Sen'
+      },
+  
+      at checkSlots (file:///D:/AI%20Driven%20Software%20Development/S11/ex09/app/tests/booking-characterization.test.js:65:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async TestContext.<anonymous> (file:///D:/AI%20Driven%20Software%20Development/S11/ex09/app/tests/booking-characterization.test.js:72:3)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { id: 1, name: 'Phòng Sen', capacity: 6, bookedSlots: [Array] }, { id: 2, name: 'Phòng Trúc', capacity: 10, bookedSlots: [] }, { id: 3, name: 'Phòng Mai', capacity: 20, bookedSlots: [] } ],
+    expected: [ { id: 1, name: 'Phòng Sen', capacity: 6, bookedSlots: [Array] }, { id: 2, name: 'Phòng Trúc', capacity: 10, bookedSlots: [] }, { id: 3, name: 'Phòng Mai', capacity: 20, bookedSlots: [] } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

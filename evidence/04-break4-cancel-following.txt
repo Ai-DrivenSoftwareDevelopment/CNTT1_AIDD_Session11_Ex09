@@ -1,0 +1,127 @@
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (350.6488ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (4.3358ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (17.014ms)
+✔ hai lịch liền kề đều được nhận (22.0178ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (19.0999ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (9.3268ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (21.5147ms)
+✔ hủy lịch không tồn tại trả 404 (2.5031ms)
+✔ hủy lịch đã qua bị từ chối, lịch vẫn "Đã đặt" (14.3445ms)
+✔ GET /api/bookings trả đủ 10 trường, lọc đúng owner và sắp theo ngày, giờ, ID (464.9454ms)
+✔ GET /api/rooms chỉ gắn bookedSlots khi lọc ngày, bỏ giờ đã hủy và cho đặt lại (339.5549ms)
+✔ trùng một phần với roomId dạng chuỗi, chỉ lưu các tuần trống sau khi xác nhận skipConflicts (331.1902ms)
+✔ trùng toàn bộ trả 409, không có partialConflict và không ghi thêm kể cả khi bỏ qua tuần trùng (327.9083ms)
+✔ lặp 1 tuần ngoài khoảng 2–12 trả 400 và không tạo lịch (319.6082ms)
+✔ lặp 13 tuần ngoài khoảng 2–12 trả 400 và không tạo lịch (242.5531ms)
+✖ PATCH following từ giữa chuỗi giữ nguyên buổi trước và chuỗi khác (339.9649ms)
+✖ PATCH following từ buổi đã qua chỉ hủy các buổi chưa bắt đầu (316.9376ms)
+✖ POST following từ giữa chuỗi giữ nguyên buổi trước và chuỗi khác (254.0943ms)
+✖ POST following từ buổi đã qua chỉ hủy các buổi chưa bắt đầu (337.3317ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 15
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3497.5457
+
+✖ failing tests:
+
+test at tests\booking-characterization.test.js:149:3
+✖ PATCH following từ giữa chuỗi giữ nguyên buổi trước và chuỗi khác (339.9649ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      cancelledIds: [
+        5,
+  -     6
+      ],
+      id: 5,
+      ok: true,
+      status: 'cancelled'
+    }
+  
+      at checkFollowing (file:///D:/AI%20Driven%20Software%20Development/S11/ex09/app/tests/booking-characterization.test.js:143:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async TestContext.<anonymous> (file:///D:/AI%20Driven%20Software%20Development/S11/ex09/app/tests/booking-characterization.test.js:150:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { ok: true, id: 5, status: 'cancelled', cancelledIds: [ 5 ] },
+    expected: { ok: true, id: 5, status: 'cancelled', cancelledIds: [ 5, 6 ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\booking-characterization.test.js:153:3
+✖ PATCH following từ buổi đã qua chỉ hủy các buổi chưa bắt đầu (316.9376ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  409 !== 200
+  
+      at checkFollowing (file:///D:/AI%20Driven%20Software%20Development/S11/ex09/app/tests/booking-characterization.test.js:140:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async TestContext.<anonymous> (file:///D:/AI%20Driven%20Software%20Development/S11/ex09/app/tests/booking-characterization.test.js:156:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 409,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\booking-characterization.test.js:149:3
+✖ POST following từ giữa chuỗi giữ nguyên buổi trước và chuỗi khác (254.0943ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      cancelledIds: [
+        5,
+  -     6
+      ],
+      id: 5,
+      ok: true,
+      status: 'cancelled'
+    }
+  
+      at checkFollowing (file:///D:/AI%20Driven%20Software%20Development/S11/ex09/app/tests/booking-characterization.test.js:143:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async TestContext.<anonymous> (file:///D:/AI%20Driven%20Software%20Development/S11/ex09/app/tests/booking-characterization.test.js:150:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { ok: true, id: 5, status: 'cancelled', cancelledIds: [ 5 ] },
+    expected: { ok: true, id: 5, status: 'cancelled', cancelledIds: [ 5, 6 ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\booking-characterization.test.js:153:3
+✖ POST following từ buổi đã qua chỉ hủy các buổi chưa bắt đầu (337.3317ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  409 !== 200
+  
+      at checkFollowing (file:///D:/AI%20Driven%20Software%20Development/S11/ex09/app/tests/booking-characterization.test.js:140:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async TestContext.<anonymous> (file:///D:/AI%20Driven%20Software%20Development/S11/ex09/app/tests/booking-characterization.test.js:156:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 409,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
